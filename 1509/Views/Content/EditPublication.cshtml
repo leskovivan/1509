@@ -1,0 +1,66 @@
+﻿@model PublicationViewModel
+@{
+    ViewBag.Title = "Редактирование публикации";
+}
+
+<div class="container px-4 py-5" id="hanging-icons">
+    <h2 class="pb-2 border-bottom">Редактирование публикации</h2>
+    <a asp-controller="Home" asp-action="Index">Главная</a> / <a asp-controller="Content" asp-action="Index">Управление материалом</a>
+    <div class="row g-4 py-5 row-cols-1">
+        <div class="p-5 mb-4 bg-light rounded-3 ">
+            <form asp-controller="Content" asp-action="EditPublication" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <input type="hidden" asp-for="Id" />
+                <div class="form-group">
+                    <label asp-for="Title" class="control-label">Заголовок</label>
+                    <input type="text" asp-for="Title" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label asp-for="Description" class="control-label">Содержимое</label>
+                    <textarea asp-for="Description" id="myEditor" class="form-control" rows="10"></textarea>
+                </div>
+                <div class="form-group">
+                    <div class="bg-image mt-3">
+                        @if (Model.Image != null)
+                        {
+                            <img src="@Model.Image" class="img-fluid" style="width:100px; height:100px;">
+                        }
+                        <p>@(Model.ImageFullName ?? "Изображение не выбрано")</p>
+                    </div>
+                    <input type="file" class="form-control" asp-for="File" accept="image/*" />
+                </div>
+
+                <hr class="featurette-divider">
+
+
+
+                <div class="form-group">
+                    <label asp-for="SeoDescription" class="control-label">Seo описание</label>
+                    <textarea asp-for="SeoDescription" class="form-control" rows="5"></textarea>
+                </div>
+                <div class="form-group">
+                    <label asp-for="Keywords" class="control-label">Ключевые слова</label>
+                    <input type="text" asp-for="Keywords" class="form-control" />
+                </div>
+                <br />
+                <div class="form-group">
+                    @Html.AntiForgeryToken()
+                    <input type="submit" value="Сохранить" class="btn btn-primary" />
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/category.js"></script>
+    <script src="~/js/forala/froala_editor.pkgd.min.js"></script>
+    <link href="~/css/forala/froala_editor.pkgd.min.css" rel="stylesheet" />
+
+    <script>
+        new FroalaEditor('#myEditor')
+    </script>
+
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}
